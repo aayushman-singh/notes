@@ -1,0 +1,4 @@
+[stdout]
+{"observed":36.72}
+
+[stderr]

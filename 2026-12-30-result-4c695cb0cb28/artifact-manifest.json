@@ -1,0 +1,56 @@
+{
+  "experiment": {
+    "command": "python -c 'from pathlib import Path\nCASE_B64 = '\"'\"'eyJleHBlY3RlZCI6MzYuNzIsImlucHV0cyI6eyJwYXJ0IjoxMS43MSwicHJlY2lzaW9uIjoyLCJ3aG9sZSI6MzEuODl9LCJvcGVyYXRpb24iOiJwZXJjZW50YWdlIn0='\"'\"'\nprogram = \"CASE_B64 = '\"'\"'eyJleHBlY3RlZCI6MzYuNzIsImlucHV0cyI6eyJwYXJ0IjoxMS43MSwicHJlY2lzaW9uIjoyLCJ3aG9sZSI6MzEuODl9LCJvcGVyYXRpb24iOiJwZXJjZW50YWdlIn0='\"'\"'\\nimport base64\\nimport json\\nimport re\\n\\ncase = json.loads(base64.b64decode(CASE_B64).decode(\\\"utf-8\\\"))\\noperation = case[\\\"operation\\\"]\\ninputs = case[\\\"inputs\\\"]\\nif operation == \\\"json_value\\\":\\n    observed = inputs[\\\"document\\\"]\\n    for step in inputs[\\\"path\\\"]:\\n        observed = observed[step]\\nelif operation == \\\"regex_match\\\":\\n    observed = re.search(inputs[\\\"pattern\\\"], inputs[\\\"text\\\"]) is not None\\nelif operation == \\\"stable_sort\\\":\\n    observed = sorted(inputs[\\\"values\\\"])\\nelif operation == \\\"boundary_compare\\\":\\n    observed = inputs[\\\"minimum\\\"] <= inputs[\\\"value\\\"] <= inputs[\\\"maximum\\\"]\\nelif operation == \\\"numeric_delta\\\":\\n    observed = inputs[\\\"after\\\"] - inputs[\\\"before\\\"]\\nelif operation == \\\"percentage\\\":\\n    observed = round(inputs[\\\"part\\\"] / inputs[\\\"whole\\\"] * 100, inputs[\\\"precision\\\"])\\nelse:\\n    raise RuntimeError(\\\"unsupported source check\\\")\\nif observed != case[\\\"expected\\\"]:\\n    raise RuntimeError(\\\"observed result differs from expected result\\\")\\nprint(json.dumps({\\\"observed\\\": observed}, sort_keys=True, separators=(\\\",\\\", \\\":\\\")))\\n\"\nPath('\"'\"'/record/source_check.py'\"'\"').write_text(program, encoding='\"'\"'utf-8'\"'\"')\nscope = {'\"'\"'CASE_B64'\"'\"': CASE_B64}\nexec(compile(program, '\"'\"'source_check.py'\"'\"', '\"'\"'exec'\"'\"'), scope)\n'",
+    "exit_code": 0,
+    "summary": "{\"observed\":36.72}"
+  },
+  "file_hashes": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "README.md": "43cd05f025b3e329d290eca01f27ea4efc98060eb9e9cd6c7aee0eb276a87272",
+    "captured-output.txt": "374f0ea239b0279cebd95539726c9e21296752b735b18e1d37f23e3575a9e4c5",
+    "result-metadata.json": "7a8da08f657f059d285d825e9c0928a41401d26dc0cb4f3135449d3ab08bd35b",
+    "result.json": "edb60b63e6f59d4c631f8624d6b129c8ed1b4b061fe419d700d1b7041a610233",
+    "source-license.json": "9c09c724f5087184af1bad308de3080282c66d5b6443f24e4609a01015d7a3fc",
+    "source_check.py": "36f3f9f470c16b4d4eb0737ba33e96c10f6b291735a01d9340f1d2ba1fa7ecb2",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.txt": "571cf6f881c8e16dfb2d8cef411d4a1691d53fd42e44a588b44d038c5d407348",
+    "verify.sh": "f830eb86d16cb96f67ae3ace4826fb0d655240316d2bd3149ade545c917080ec"
+  },
+  "files": [
+    "source_check.py",
+    "stdout.txt",
+    "stderr.txt",
+    "result-metadata.json",
+    ".gitattributes"
+  ],
+  "fingerprint": "46696672abd18e1bf6715a8bf71752526fbc117a1a958d18d52b5132d2894e4c",
+  "license_decision": "approved",
+  "license_evidence": {
+    "source": "https://github.com/swipt-automation/Swipterm"
+  },
+  "plan": {
+    "claim": "Swipterm reports that building Lua 5.4.9 on an iPhone 15 Pro took 11.71 seconds with JIT and 31.89 seconds without JIT.",
+    "evidence_case": {
+      "expected": 36.72,
+      "inputs": {
+        "part": 11.71,
+        "precision": 2,
+        "whole": 31.89
+      },
+      "operation": "percentage"
+    },
+    "experiment": "python -c 'from pathlib import Path\nCASE_B64 = '\"'\"'eyJleHBlY3RlZCI6MzYuNzIsImlucHV0cyI6eyJwYXJ0IjoxMS43MSwicHJlY2lzaW9uIjoyLCJ3aG9sZSI6MzEuODl9LCJvcGVyYXRpb24iOiJwZXJjZW50YWdlIn0='\"'\"'\nprogram = \"CASE_B64 = '\"'\"'eyJleHBlY3RlZCI6MzYuNzIsImlucHV0cyI6eyJwYXJ0IjoxMS43MSwicHJlY2lzaW9uIjoyLCJ3aG9sZSI6MzEuODl9LCJvcGVyYXRpb24iOiJwZXJjZW50YWdlIn0='\"'\"'\\nimport base64\\nimport json\\nimport re\\n\\ncase = json.loads(base64.b64decode(CASE_B64).decode(\\\"utf-8\\\"))\\noperation = case[\\\"operation\\\"]\\ninputs = case[\\\"inputs\\\"]\\nif operation == \\\"json_value\\\":\\n    observed = inputs[\\\"document\\\"]\\n    for step in inputs[\\\"path\\\"]:\\n        observed = observed[step]\\nelif operation == \\\"regex_match\\\":\\n    observed = re.search(inputs[\\\"pattern\\\"], inputs[\\\"text\\\"]) is not None\\nelif operation == \\\"stable_sort\\\":\\n    observed = sorted(inputs[\\\"values\\\"])\\nelif operation == \\\"boundary_compare\\\":\\n    observed = inputs[\\\"minimum\\\"] <= inputs[\\\"value\\\"] <= inputs[\\\"maximum\\\"]\\nelif operation == \\\"numeric_delta\\\":\\n    observed = inputs[\\\"after\\\"] - inputs[\\\"before\\\"]\\nelif operation == \\\"percentage\\\":\\n    observed = round(inputs[\\\"part\\\"] / inputs[\\\"whole\\\"] * 100, inputs[\\\"precision\\\"])\\nelse:\\n    raise RuntimeError(\\\"unsupported source check\\\")\\nif observed != case[\\\"expected\\\"]:\\n    raise RuntimeError(\\\"observed result differs from expected result\\\")\\nprint(json.dumps({\\\"observed\\\": observed}, sort_keys=True, separators=(\\\",\\\", \\\":\\\")))\\n\"\nPath('\"'\"'/record/source_check.py'\"'\"').write_text(program, encoding='\"'\"'utf-8'\"'\"')\nscope = {'\"'\"'CASE_B64'\"'\"': CASE_B64}\nexec(compile(program, '\"'\"'source_check.py'\"'\"', '\"'\"'exec'\"'\"'), scope)\n'",
+    "license": "source facts only",
+    "source_commit": "sha256:d458556ed7c60f7857c4e842a9e8dfcf02d0f50d5348e7a1efbf49ebd5d3d833",
+    "success_condition": "Calculate the build time with JIT as a percentage of the build time without JIT, rounded to two decimal places.",
+    "track": "reproduction"
+  },
+  "record_id": "result-4c695cb0cb28",
+  "source": {
+    "identity": "hackernews:51067945",
+    "summary": "main Branches Tags Go to file Code Open more actions menu Latest commit History 204 Commits 204 Commits Folders and files Name Name Last commit message Last commit date .github .github CommandLineTool CommandLineTool DarwinWorker DarwinWorker Swipterm.xcodeproj Swipterm.xcodeproj Swipterm Swipterm SwiptermScreenshotTests SwiptermScreenshotTests USBHelper USBHelper XcodeAccounts XcodeAccounts assets/ readme assets/ readme internal/ cmd internal/ cmd .gitignore .gitignore LICENSE LICENSE Makefile Makefile README.md README.md go.mod go.mod go.sum go.sum View all files Repository files navigation Swipterm A container environment and Ghostty-based terminal for iOS. Features Any distribution, any Linux kernel : Boots unmodified ARM64 Linux kernels from built-in distros, container images or your own rootfs. macOS containers : Runs macOS programs natively on jailbroken devices, including Homebrew and Xcode. Fast out of the box : Powered by a custom ARM64 emulator in SwiptermKit that stays fast even without JIT. Optional automatic JIT : Sideloaded builds can enable native ARM64 JIT through SwipDebug . Native Ghostty terminal : Built on libghostty with native iOS host integration. Host access : Mounts host directories and attaches USB devices over USB/IP. Installation Swipterm and LocalDevVPN were removed from the App Store at the same time. I'll try to get Swipterm reinstated, but the odds are slim. If you can help, please contact me . App Store Download Swipterm on the App Store . TestFlight Join the Swipterm public beta on TestFlight. Sideload AltStore source: https://packages.swipt.io/altstore.json Or download Swipterm.ipa . On iOS 17 or later, you can skip SwipDebug during setup and enable JIT later in Settings \u2192 Engine . TrollStore TrollApps source: https://packages.swipt.io/trollapps.json Jailbreak APT repository (rootless and roothide): https://packages.swipt.io/ Nightly builds Nightly builds are available from the Nightly release . AltStore source: https://packages.swipt.io/nightly/altstore.json TrollApps source: https://packages.swipt.io/nightly/trollapps.json APT repository: https://packages.swipt.io/nightly/ Benchmarks iPhone 15 Pro, with GCC on Linux and Clang on macOS. Benchmark Swipterm (macOS) Swipterm (with JIT) Swipterm iSH-arm64 iSH Lua 5.4.9 ( make -j6 ) 2.36s 11.71s 31.89s 39.95s 110.44s Git 2.52.0 ( tar -xf + git add ) 6.01s 2.23s 7.58s 20.95s 55.29s Ninja 1.12.1 (CMake Release, -j6 ) 5.85s 32.99s 111.06s Failed (CMake) \u2014 License Copyright (C) 2026 by nekohasekai <i@sekai.icu> This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with this program. If not, see <http://www.gnu.org/licenses/>. In addition, no derivative work may use the name or imply association with this application without prior consent. About A container environment and Ghostty-based terminal for iOS. Resources Readme License Activity Custom properties Stars 464 stars Watchers 3 watching Forks 44 forks Report repository Releases Contributors Languages",
+    "title": "Swipterm: Boot unmodified ARM64 Linux kernels on iOS",
+    "url": "https://github.com/swipt-automation/Swipterm"
+  },
+  "workday": "2026-12-30"
+}
